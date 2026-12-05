@@ -1,12 +1,14 @@
 # Quantitative M&A Accretion/Dilution & LBO Valuation Engine
 
-![CI Workflow](https://github.com/stefan931025-sys/Dynamic-M-A-Accretion-Dilution-LBO-Model/actions/workflows/ci.yml/badge.svg)
-![Python Version](https://img.shields.io/badge/python-3.10%2B-blue.svg)
-![License](https://img.shields.io/badge/license-MIT-green.svg)
+![Institutional CI](https://github.com/stefan931025-sys/Dynamic-M-A-Accretion-Dilution-LBO-Model/actions/workflows/ci.yml/badge.svg)
+![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)
+![License MIT](https://img.shields.io/badge/License-MIT-green.svg)
 
 A quantitative corporate finance and valuation engine built in Python to evaluate buy-side acquisition scenarios, model pro-forma EPS accretion/dilution under dynamic capital structures, and simulate LBO debt waterfall returns across vectorized sensitivity matrices.
 
-## 🚀 Core Capabilities
+---
+
+## Core Capabilities
 
 * **Pro-Forma EPS Accretion/Dilution Modeling:** Dynamically calculates post-transaction net income adjustments, goodwill creation, debt interest expense after tax shields, and new share issuance based on cash vs. stock consideration mix.
 * **LBO Debt Waterfall & Returns Engine:** Simulates Senior, Mezzanine, and Equity tranches, tracking mandatory debt amortization, cash flow sweeps, IRR (Internal Rate of Return), and MoIC (Multiple on Invested Capital) across variable holding horizons.
@@ -15,7 +17,7 @@ A quantitative corporate finance and valuation engine built in Python to evaluat
 
 ---
 
-## 📊 Mathematical Specification & Valuation Mechanics
+## Mathematical Specification & Valuation Mechanics
 
 ### 1. Pro-Forma EPS Accretion / Dilution Formula
 
@@ -23,25 +25,27 @@ $$\text{Pro-Forma EPS} = \frac{\text{Acquirer Net Income} + \text{Target Net Inc
 
 $$\text{After-Tax Interest Expense} = (\text{New Debt Raised} \times r_{\text{debt}}) \times (1 - t)$$
 
-$$\text{New Shares Issued} = \frac{\text{Purchase Price} \times \text{Cash Consideration \%}}{\text{Acquirer Share Price}}$$
+$$\text{New Shares Issued} = \frac{\text{Purchase Price} \times (1 - \text{Cash Consideration \%})}{\text{Acquirer Share Price}}$$
 
 ### 2. Leveraged Buyout (LBO) IRR & Capital Waterfall
 
 $$\text{MoIC} = \frac{\text{Exit Equity Value}}{\text{Sponsor Initial Equity Invested}}$$
 
-$$\text{Sponsor IRR} = (\text{MoIC})^{\frac{1}{n}} - 1$$
+$$\text{Sponsor IRR} = (\text{MoIC})^{\frac{1}{T}} - 1$$
 
 ---
 
-## ⚙️ System Architecture & Data Flow
+## System Architecture & Data Flow
 
-* **`src/lbo_ma_engine.py`:** Core computational engine containing dataclasses for parameter encapsulation and static methods for vectorized valuation loops.
-* **`tests/`:** Automated unit test suite verifying numerical stability, edge cases, and temporal integrity.
+* `lbo_ma_engine.py`: Core computational engine containing dataclasses for parameter encapsulation and static methods for vectorized valuation loops.
+* `core/ma_lbo_valuation_engine.py`: Core M&A accretion/dilution and LBO debt waterfall calculation module.
+* `main.py`: Main orchestration script running end-to-end transaction scenarios and sensitivity outputs.
+* `tests/`: Automated unit test suite verifying numerical stability, edge cases, and temporal integrity.
 * **CI/CD Pipeline:** GitHub Actions integration running continuous AST auditing (`repo_auditor.py`), static analysis (`flake8`, `bandit`, `mypy`), and rigorous `pytest` validation.
 
 ---
 
-## ⚠️ Methodology, Assumptions & Limitations
+## Methodology, Assumptions & Limitations
 
 ### Core Modeling Assumptions
 * **Stationarity & Regime Consistency:** Assumes target financial performance and synergy realization rates remain stable within forecast windows.
@@ -57,19 +61,19 @@ $$\text{Sponsor IRR} = (\text{MoIC})^{\frac{1}{n}} - 1$$
 
 ---
 
-## 📁 Repository Structure
+## Repository Structure
 
 ```text
 Dynamic-M-A-Accretion-Dilution-LBO-Model/
 ├── .github/
 │   └── workflows/
-│       └── ci.yml             # GitHub Actions automated test workflow
+│       └── ci.yml                      # GitHub Actions automated test workflow
 ├── core/
-│   └── ma_lbo_valuation_engine.py # Core M&A & LBO calculation modules
+│   └── ma_lbo_valuation_engine.py      # Core M&A & LBO calculation module
 ├── tests/
-│   └── test_repo_auditor.py   # Automated static analysis & test suite
-├── lbo_ma_engine.py           # Execution engine wrapper
-├── main.py                    # Main orchestration script
-├── repo_auditor.py            # Static AST analysis governance tool
-├── requirements.txt           # Python dependencies
-└── README.md                  # System documentation
+│   └── test_repo_auditor.py            # Automated static analysis & test suite
+├── lbo_ma_engine.py                    # Execution engine wrapper
+├── main.py                             # Main orchestration script
+├── repo_auditor.py                     # Static AST analysis governance tool
+├── requirements.txt                    # Python dependencies
+└── README.md                           # System documentation
